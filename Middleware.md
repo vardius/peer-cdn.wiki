@@ -1,11 +1,20 @@
-**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`.
+**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`. For more information, see [Plugins]().
 
 ## How does it work ?
 
-Middleware will be called in with a given *strategy* up until one of them returns response different then `null`.
-For ordered strategy, if middleware were implementing `put` method then all will be called up until this point.
+Middleware will be called with a given [Strategy]() up until one of them returns response different then `null`.
 
-### Example middleware:
+```javascript
+// invoked for any requests passed to this router
+PeerCDN.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
+
+// will handle any request that match patter
+PeerCDN.get("/static/:wildcard", STRATEGIES.ordered);
+```
+
+**PeerCDN** creates node tree for request paths. All middleware will be applied to whole lower nodes for a given path.
+
+### Example Plugin:
 ```javascript
 function (request)
 {
