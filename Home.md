@@ -1,5 +1,37 @@
-Welcome to the peer-cdn wiki!
-
 **This is work in progress!**
 
 The main idea of **PeerCDN** is to use **WebRTC** and **Service Worker** to allow assets such ass *scripts*, *images*, *videos*, *styles* and other files to be shared between peers reducing server usage.
+
+By importing `peer-cdn` into your service worker you get the access to exported `PeerCDN` class, [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins) and [Strategies](https://github.com/vardius/peer-cdn/wiki/Strategies).
+
+**PeerCDN** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
+
+### Example
+```javascript
+(function() {
+  "use strict";
+  self.importScripts("peer-cdn.min.js");
+
+  const peerPlugin = new PeerPlugin({
+    servers: {
+      iceServers: [
+        {
+          url: "stun:74.125.142.127:19302"
+        }
+      ]
+    },
+    constraints: {
+      ordered: true
+    }
+  });
+  const networkPlugin = new NetworkPlugin();
+
+  function run() {
+    const cdn = new PeerCDN();
+    cdn.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
+    cdn.register(self);
+  }
+
+  run();
+})();
+```
