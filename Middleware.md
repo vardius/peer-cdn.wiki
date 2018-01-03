@@ -8,7 +8,7 @@ Middleware will be called with a given [Strategy]() up until one of them returns
 // invoked for any requests passed to this router
 PeerCDN.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
 
-// will handle any request that match patter
+// will handle any request that match pattern
 PeerCDN.get("/static/:wildcard", STRATEGIES.ordered);
 ```
 
