@@ -7,11 +7,12 @@ By importing `peer-cdn` into your service worker you get the access to exported 
 **PeerCDN** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
 
 ### Example
-```javascript
-(function() {
+```javascript(function () {
   "use strict";
-  self.importScripts("peer-cdn.min.js");
 
+  self.importScripts("/vendor/peer-cdn.min.js");
+
+  const cachePlugin = new CachePlugin({ version: 1 });
   const peerPlugin = new PeerPlugin({
     servers: {
       iceServers: [
@@ -28,8 +29,13 @@ By importing `peer-cdn` into your service worker you get the access to exported 
 
   function run() {
     const cdn = new PeerCDN();
-    cdn.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
-    cdn.register(self);
+    cdn.all("/", STRATEGIES.ordered,
+      // all of the following plugins are required
+      cachePlugin.getMiddleware(),
+      peerPlugin.getMiddleware(),
+      networkPlugin.getMiddleware()
+    );
+    cdn.register();
   }
 
   run();
