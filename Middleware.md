@@ -12,7 +12,7 @@ PeerCDN.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
 PeerCDN.get("/static/:wildcard", STRATEGIES.ordered);
 ```
 
-**PeerCDN** creates node tree for request paths. All middleware will be applied to whole lower nodes for a given path.
+**PeerCDN** creates node tree for request paths. All middleware will be applied to the children nodes for a given path as well.
 
 ### Example Plugin:
 ```javascript
