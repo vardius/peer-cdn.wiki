@@ -7,7 +7,8 @@ By importing `peer-cdn` into your service worker you get the access to exported 
 **PeerCDN** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
 
 ### Example
-```javascript(function () {
+```javascript
+(function () {
   "use strict";
 
   self.importScripts("/vendor/peer-cdn.min.js");
@@ -41,3 +42,15 @@ By importing `peer-cdn` into your service worker you get the access to exported 
   run();
 })();
 ```
+
+You may create and add other plugins and middleware. But the 3 default plugins should always be present.
+
+*CachePlugin*
+Is responsible to store the selected assets in browser cache
+
+*PeerPlugin*
+Is responsible to get/share assets with peer to peer `WebRTC` connection.
+In case of reducing the memory usage this plugins uses *CachePlugin* stored assets when seeding.
+
+*NetworkPlugin*
+Is responsible to initially download assets from server
