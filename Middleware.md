@@ -1,4 +1,4 @@
-**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`. For more information, see [Plugins]().
+**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`. For more information, see [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins).
 
 ## How does it work ?
 
