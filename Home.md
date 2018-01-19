@@ -45,12 +45,15 @@ By importing `peer-cdn` into your service worker you get the access to exported 
 
 You may create and add other plugins and middleware. But the 3 default plugins should always be present.
 
-*CachePlugin*
+**CachePlugin**
+
 Is responsible to store the selected assets in browser cache
 
-*PeerPlugin*
+**PeerPlugin**
+
 Is responsible to get/share assets with peer to peer `WebRTC` connection.
 In case of reducing the memory usage this plugins uses *CachePlugin* stored assets when seeding.
 
-*NetworkPlugin*
+**NetworkPlugin**
+
 Is responsible to initially download assets from server
