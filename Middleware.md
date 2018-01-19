@@ -2,19 +2,19 @@
 
 ## How does it work ?
 
-Middleware will be called with a given [Strategy]() up until one of them returns response different then `null`.
+Middleware will be called with a given [Strategy](https://github.com/vardius/peer-cdn/wiki/Strategies) up until one of them returns response different then `null`.
 
 ```javascript
 // invoked for any requests passed to this router
-PeerCDN.all("/", STRATEGIES.ordered, peerPlugin, networkPlugin);
+PeerCDN.all("/", STRATEGIES.ordered, ...;
 
 // will handle any request that match pattern
-PeerCDN.get("/static/:wildcard", STRATEGIES.ordered);
+PeerCDN.get("/static/:wildcard", STRATEGIES.ordered, ...);
 ```
 
 **PeerCDN** creates node tree for request paths. All middleware will be applied to the children nodes for a given path as well.
 
-### Example Plugin:
+### Example Plugin as middleware:
 ```javascript
 function (request)
 {
