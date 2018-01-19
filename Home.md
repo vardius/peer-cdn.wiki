@@ -32,9 +32,9 @@ By importing `peer-cdn` into your service worker you get the access to exported 
     const cdn = new PeerCDN();
     cdn.all("/", STRATEGIES.ordered,
       // all of the following plugins are required
-      cachePlugin.getMiddleware(),
-      peerPlugin.getMiddleware(),
-      networkPlugin.getMiddleware()
+      cachePlugin.getMiddleware,
+      peerPlugin.getMiddleware,
+      networkPlugin.getMiddleware
     );
     cdn.register();
   }
