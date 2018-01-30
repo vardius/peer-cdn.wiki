@@ -1,6 +1,6 @@
 To make **[peer-cdn](https://github.com/vardius/peer-cdn)** work you need **signaling server**.
 
-### What is signaling?
+### [What is signaling](https://www.html5rocks.com/en/tutorials/webrtc/infrastructure/)?
 Signaling is the process of coordinating communication. In order for a WebRTC application to set up a 'call', its clients need to exchange information:
 
 - Session control messages used to open or close communication.
