@@ -1,11 +1,24 @@
 **This is work in progress!**
 
+# Overview
 The main idea of **[peer-cdn](https://github.com/vardius/peer-cdn)** is to use **WebRTC** and **Service Worker** to allow assets such ass *scripts*, *images*, *videos*, *styles* and other files to be shared between peers reducing server usage.
 
 By importing **[peer-cdn](https://github.com/vardius/peer-cdn)** into your service worker you get the access to exported `PeerCDN` class, [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins) and [Strategies](https://github.com/vardius/peer-cdn/wiki/Strategies).
 
 **[peer-cdn](https://github.com/vardius/peer-cdn)** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
-
+### Bundle size
+┌────────────────────────────────────────────────────┐
+│                                                    │
+│   Destination: lib/index.js                        │
+│   Bundle size: 247.07 KB, Gzipped size: 72.45 KB   │
+│                                                    │
+└────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│                                                    │
+│   Destination: es/index.js                         │
+│   Bundle size: 256.63 KB, Gzipped size: 73.71 KB   │
+│                                                    │
+└────────────────────────────────────────────────────┘
 ## Setting everything up
 For full example please check [this directory](https://github.com/vardius/peer-cdn/blob/master/example)
 ### [Service worker](https://github.com/vardius/peer-cdn/blob/master/example/sw.js)
