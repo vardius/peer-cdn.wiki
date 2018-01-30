@@ -14,6 +14,7 @@ This signaling process needs a way for clients to pass messages back and forth. 
 ### Setting up singling server
 There is an easy setup, simply import server from **[peer-cdn](https://github.com/vardius/peer-cdn)**  package and use it with your node API.
 ```javascript
+const http = require("http");
 const express = require("express");
 const PeerCdnServer = require("peer-cdn/server");
 
