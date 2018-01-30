@@ -1,20 +1,51 @@
 **This is work in progress!**
 
-The main idea of **PeerCDN** is to use **WebRTC** and **Service Worker** to allow assets such ass *scripts*, *images*, *videos*, *styles* and other files to be shared between peers reducing server usage.
+The main idea of **[peer-cdn](https://github.com/vardius/peer-cdn)** is to use **WebRTC** and **Service Worker** to allow assets such ass *scripts*, *images*, *videos*, *styles* and other files to be shared between peers reducing server usage.
 
-By importing `peer-cdn` into your service worker you get the access to exported `PeerCDN` class, [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins) and [Strategies](https://github.com/vardius/peer-cdn/wiki/Strategies).
+By importing **[peer-cdn](https://github.com/vardius/peer-cdn)** into your service worker you get the access to exported `PeerCDN` class, [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins) and [Strategies](https://github.com/vardius/peer-cdn/wiki/Strategies).
 
-**PeerCDN** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
+**[peer-cdn](https://github.com/vardius/peer-cdn)** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
 
-### Example
+## Setting everything up
+### [Service worker](https://github.com/vardius/peer-cdn/blob/master/example/sw.js)
 ```javascript
 (function () {
   "use strict";
 
-  self.importScripts("/vendor/peer-cdn.min.js");
+  // import peer-cdn into service worker
+  // this path is exposed with server
+  self.importScripts("/peer-cdn/index.js");
 
   const cachePlugin = new CachePlugin({ version: 1 });
+  // since sw does not support webrtc yet we use PeerPlugin on client side 
+  // and we delegate request to it with DelegatePlugin
+  const delegatePlugin = new DelegatePlugin({ timeoutAfter: 5000 });
+  const networkPlugin = new NetworkPlugin();
+
+  function run() {
+    const cdn = new PeerCDN();
+    cdn.GET("/css/main.css", STRATEGIES.ordered,
+      cachePlugin.getMiddleware,
+      delegatePlugin.getMiddleware,
+      networkPlugin.getMiddleware
+    );
+    cdn.register();
+  }
+
+  run();
+})();
+```
+### [Main script](https://github.com/vardius/peer-cdn/blob/master/example/js/main.js)
+```javascript
+"use strict";
+
+if ("serviceWorker" in navigator) {
+  // since sw does not support webrtc yet
+  // this is workaround to use it
+  // we use PeerPlugin on client side
   const peerPlugin = new PeerPlugin({
+    cacheName: CachePlugin.peerfetch + 1,
+    timeoutAfter: 3000,
     servers: {
       iceServers: [
         {
@@ -24,23 +55,40 @@ By importing `peer-cdn` into your service worker you get the access to exported 
     },
     constraints: {
       ordered: true
-    }
+    },
   });
-  const networkPlugin = new NetworkPlugin();
 
-  function run() {
-    const cdn = new PeerCDN();
-    cdn.all("/", STRATEGIES.ordered,
-      // all of the following plugins are required
-      cachePlugin.getMiddleware,
-      peerPlugin.getMiddleware,
-      networkPlugin.getMiddleware
-    );
-    cdn.register();
-  }
+  // Set up a listener for messages posted from the service worker.
+  // The service worker is set to post a message to specific client only
+  // so you should see this message event fire once.
+  // You can force it to fire again by visiting this page in an Incognito window.
+  navigator.serviceWorker.addEventListener('message', function (event) {
+    console.log('onMessage', event);
 
-  run();
-})();
+    const request = new Request(event.data.url);
+    // mock sw event wrapping request with object
+    const middleware = peerPlugin.getMiddleware({ request });
+
+    // run get method of a created middleware
+    middleware.get()
+      .then(function (response) {
+        // return response to a service worker
+        event.ports[0].postMessage(response);
+      })
+      .catch(function (error) {
+        // return response to a service worker
+        event.ports[0].postMessage(null);
+      });
+  });
+
+  // register our service worker
+  navigator.serviceWorker.register("sw.js")
+    .then(function (registration) {
+      // Registration was successful
+      console.log("ServiceWorker registration successful with scope: ", registration.scope);
+    })
+    .catch(function (error) {
+      console.error("Service Worker Error", error);
+    });
+}
 ```
-
-You may create and add other plugins and middleware. But the 3 default plugins should always be present.
