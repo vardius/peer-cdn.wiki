@@ -1,4 +1,4 @@
-**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`.
+**[peer-cdn](https://github.com/vardius/peer-cdn)** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`.
 
 ## How does it work ?
 
@@ -23,7 +23,7 @@ function (request)
 ```
 
 ### Register middleware
-To add middleware simply pass them when registering asset's route for [peer-cdn](https://github.com/vardius/peer-cdn) to take care of.
+To add middleware simply pass them when registering asset's route for **[peer-cdn](https://github.com/vardius/peer-cdn)** to take care of.
 
 ```javascript
 const middleware = []; // array of your middleware
