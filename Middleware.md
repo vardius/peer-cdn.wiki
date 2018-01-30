@@ -1,20 +1,10 @@
-**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`. For more information, see [Plugins](https://github.com/vardius/peer-cdn/wiki/Plugins).
+**PeerCDN** allows you to hook middleware for fetch event. Middleware can be object, class or anything that expose `get` property which is a `function`. It can also expose `put` property also as a `function`.
 
 ## How does it work ?
 
-Middleware will be called with a given [Strategy](https://github.com/vardius/peer-cdn/wiki/Strategies) up until one of them returns response different then `null`.
+Middleware will be called with a given [Strategy](https://github.com/vardius/peer-cdn/wiki/Strategies) up until one of them returns response different then `null`, allowing *service worker* to return a response to a browser.
 
-```javascript
-// invoked for any requests passed to this router
-PeerCDN.all("/", STRATEGIES.ordered, ...;
-
-// will handle any request that match pattern
-PeerCDN.get("/static/:wildcard", STRATEGIES.ordered, ...);
-```
-
-**PeerCDN** creates node tree for request paths. All middleware will be applied to the children nodes for a given path as well.
-
-### Example Plugin as middleware:
+## Example middleware:
 ```javascript
 function (request)
 {
@@ -27,7 +17,17 @@ function (request)
       return null;
    },
    put: response => {
-      // cache response or smth
+      // cache response or something else with it
    }
 }
 ```
+
+### Register middleware
+To add middleware simply pass them when registering asset's route for [peer-cdn](https://github.com/vardius/peer-cdn) to take care of.
+
+```javascript
+const middleware = []; // array of your middleware
+PeerCDN.GET("/", STRATEGIES.ordered, ...middleware);
+```
+
+You can use spread operator or pass each middleware as arguments following strategy.
