@@ -7,6 +7,7 @@ By importing **[peer-cdn](https://github.com/vardius/peer-cdn)** into your servi
 **[peer-cdn](https://github.com/vardius/peer-cdn)** allow you to register listeners and add middleware to fetch event. For more information, see [Middleware](https://github.com/vardius/peer-cdn/wiki/Middleware).
 
 ## Setting everything up
+For full example please check [this directory](https://github.com/vardius/peer-cdn/blob/master/example)
 ### [Service worker](https://github.com/vardius/peer-cdn/blob/master/example/sw.js)
 ```javascript
 (function () {
