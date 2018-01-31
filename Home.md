@@ -45,6 +45,10 @@ For full example please check [this directory](https://github.com/vardius/peer-c
       delegatePlugin.getMiddleware,
       networkPlugin.getMiddleware
     );
+
+    // We need to register service worker events
+    // cdn.register() will add listeners for install, activate and fetch
+    // gaining required control
     cdn.register();
   }
 
