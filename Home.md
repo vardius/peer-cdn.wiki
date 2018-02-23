@@ -1,5 +1,3 @@
-**This is work in progress!**
-
 # Overview
 The main idea of **[peer-cdn](https://github.com/vardius/peer-cdn)** is to use **WebRTC** and **Service Worker** to allow assets such as *scripts*, *images*, *videos*, *styles* and other files to be shared between peers reducing server usage.
 
